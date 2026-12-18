@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8f5fb">
+<meta name="description" content="My Corner Creative Studio — um espaço para ideias ganharem forma. Design, identidade visual, ilustração e criação digital.">
+<title>My Corner Creative Studio</title>
+<style>
+:root{
+ --lav:#d9c8e8;--lav2:#eee6f5;--lavdeep:#8c73a2;--ink:#28232d;
+ --muted:#766d7c;--paper:#fffdfd;--silver:#c8c6cf;--line:#e8e1eb;
+ --serif:Georgia,'Times New Roman',serif;--sans:Arial,Helvetica,sans-serif;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,90%);margin:auto}
+nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0;border-bottom:1px solid var(--line)}
+.brand{font-family:var(--serif);font-size:1.18rem;letter-spacing:.16em}
+.brand small{display:block;font: .58rem var(--sans);letter-spacing:.28em;color:var(--muted);text-align:center;margin-top:3px}
+.navlinks{display:flex;gap:25px;font-size:.78rem;color:var(--muted)}
+.navlinks a:hover,.textlink:hover{color:var(--lavdeep)}
+.hero{min-height:650px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:45px;padding:75px 0}
+.eyebrow{font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;color:var(--lavdeep);font-weight:bold}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08}
+h1{font-size:clamp(3.4rem,7vw,6.8rem);margin:18px 0}
+h1 em{color:var(--lavdeep);font-weight:400}
+.hero p{max-width:470px;color:var(--muted);font-size:1rem}
+.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-block;padding:13px 21px;border:1px solid var(--ink);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;transition:.2s}
+.btn.primary{background:var(--ink);color:white}.btn:hover{transform:translateY(-3px);box-shadow:0 8px 20px #34253c18}
+.art-stage{min-height:430px;position:relative;display:grid;place-items:center;background:linear-gradient(145deg,#f5eff9,#fff 62%,#eee8f2);overflow:hidden}
+.orbit{width:270px;height:270px;border:1px solid #b9a8c8;border-radius:50%;position:absolute}
+.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #d4cbdc;border-radius:50%;inset:25px}
+.orbit:after{inset:55px}
+.monogram{font-family:var(--serif);font-size:8rem;color:#8c73a2;letter-spacing:-.12em;z-index:1}
+.spark{position:absolute;color:#a995ba;font-size:1.5rem}.s1{top:17%;right:18%}.s2{bottom:19%;left:16%;font-size:1rem}.s3{top:25%;left:17%;font-size:.8rem}
+.stamp{position:absolute;bottom:25px;right:25px;font-size:.6rem;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
+section{padding:95px 0;border-top:1px solid var(--line)}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:38px}
+h2{font-size:clamp(2.4rem,4vw,4rem);margin:10px 0}
+.sectionhead p{max-width:340px;color:var(--muted);font-size:.9rem}
+.aboutgrid{display:grid;grid-template-columns:.85fr 1.15fr;gap:65px;align-items:start}
+.aboutmark{background:var(--lav2);min-height:280px;display:grid;place-items:center;position:relative}
+.aboutmark span{font:5rem var(--serif);color:var(--lavdeep)}
+.aboutcopy p{color:var(--muted);max-width:620px}
+.note{border-left:2px solid var(--silver);padding-left:18px;margin-top:28px;color:var(--ink);font-family:var(--serif);font-size:1.25rem}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.project{min-width:0}.projectart{height:260px;display:grid;place-items:center;position:relative;overflow:hidden;background:var(--lav2)}
+.projectart:before{content:"";position:absolute;width:175px;height:175px;border:1px solid #9d88b2;border-radius:50%}
+.projectart:after{content:"";position:absolute;width:125px;height:125px;border:1px solid #c2b4cf;border-radius:50%}
+.projectart span{font:2.4rem var(--serif);color:#78618f;z-index:1}
+.project:nth-child(2) .projectart{background:#f1edf3}.project:nth-child(2) .projectart:before{border-radius:12px;transform:rotate(35deg)}
+.project:nth-child(3) .projectart{background:#f4f0f8}.project:nth-child(3) .projectart:before{width:190px;height:125px;border-radius:48% 52% 38% 62%;transform:rotate(-25deg)}
+.project:nth-child(4) .projectart{background:#f8f5f7}.project:nth-child(4) .projectart span{font-style:italic}
+.project:nth-child(5) .projectart{background:#ebe4f1}.project:nth-child(6) .projectart{background:#f5f2f7}
+.projectmeta{display:flex;justify-content:space-between;gap:12px;padding:14px 2px;border-bottom:1px solid var(--line)}
+.projectmeta strong{font:1.18rem var(--serif);font-weight:400}.projectmeta small{color:var(--muted);font-size:.66rem;text-transform:uppercase;letter-spacing:.1em}
+.disclaimer{font-size:.75rem;color:var(--muted);margin-top:22px}
+.services{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.service{background:var(--paper);padding:26px 20px;min-height:190px}
+.service .num{font:1rem var(--serif);color:var(--lavdeep)}
+.service h3{font-size:1.45rem;margin:23px 0 10px}.service p{font-size:.8rem;color:var(--muted);margin:0}
+.process{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.step{border-top:1px solid var(--silver);padding-top:18px}.step b{font:1.5rem var(--serif);color:var(--lavdeep)}.step h3{font-size:1.5rem;margin:12px 0}.step p{color:var(--muted);font-size:.85rem}
+.contact{background:#f3edf7;text-align:center;padding:90px 20px}
+.contact h2{max-width:700px;margin:15px auto}.contact p{color:var(--muted);max-width:500px;margin:0 auto}
+footer{padding:28px 0;display:flex;justify-content:space-between;gap:15px;color:var(--muted);font-size:.7rem;letter-spacing:.06em}
+.silverline{height:1px;background:linear-gradient(90deg,transparent,var(--silver),transparent);margin:18px 0}
+@media(max-width:760px){
+ .navlinks{gap:12px;font-size:.66rem}.hero{grid-template-columns:1fr;padding:58px 0;gap:35px}.art-stage{min-height:330px}.monogram{font-size:6.5rem}
+ .sectionhead{display:block}.aboutgrid{grid-template-columns:1fr;gap:28px}.grid{grid-template-columns:repeat(2,1fr);gap:13px}.projectart{height:190px}
+ .services{grid-template-columns:repeat(2,1fr)}.process{grid-template-columns:1fr;gap:22px}section{padding:70px 0}
+}
+@media(max-width:430px){.navlinks a:nth-child(2){display:none}.grid{grid-template-columns:1fr}.projectart{height:230px}footer{display:block;text-align:center}footer span{display:block;margin:5px}}
+</style>
+</head>
+<body>
+<header class="wrap">
+ <nav>
+  <a class="brand" href="#inicio">MY CORNER<small>CREATIVE STUDIO</small></a>
+  <div class="navlinks"><a href="#sobre">Sobre</a><a href="#projetos">Projetos</a><a href="#servicos">Especialidades</a><a href="#contato">Contato</a></div>
+ </nav>
+</header>
+<main>
+ <div class="wrap hero" id="inicio">
+  <div>
+   <div class="eyebrow">Ideias com personalidade · Design com intenção</div>
+   <h1>Um canto para<br><em>criar o novo.</em></h1>
+   <p>Um estúdio criativo onde imaginação, sensibilidade e design se encontram. Experimente, explore e descubra ideias que ganham forma.</p>
+   <div class="actions"><a class="btn primary" href="#projetos">Explorar projetos</a><a class="btn" href="#sobre">Conhecer o estúdio</a></div>
+  </div>
+  <div class="art-stage" aria-label="Monograma artístico MC">
+   <div class="orbit"></div><span class="monogram">M<span style="font-style:italic;margin-left:-18px">C</span></span>
+   <span class="spark s1">✳</span><span class="spark s2">✧</span><span class="spark s3">·</span>
+   <div class="stamp">Criatividade em cada detalhe</div>
+  </div>
+ </div>
+ <section id="sobre">
+  <div class="wrap aboutgrid">
+   <div><div class="eyebrow">01 / O estúdio</div><div class="aboutmark"><span>m.c.</span></div></div>
+   <div class="aboutcopy"><h2>Mais que bonito.<br><em style="color:var(--lavdeep)">Feito para expressar.</em></h2>
+    <p>A My Corner Creative Studio é um espaço dedicado à criação visual. Aqui, cada projeto começa com uma ideia e cresce por meio de cores, formas, referências e detalhes que contam uma história.</p>
+    <p>Nosso olhar passeia entre o delicado e o inesperado, sempre buscando uma identidade própria para cada criação.</p>
+    <div class="note">“Com sua liberdade.”</div>
+   </div>
+  </div>
+ </section>
+ <section id="projetos">
+  <div class="wrap">
+   <div class="sectionhead"><div><div class="eyebrow">02 / Galeria</div><h2>Ideias em forma<br>de projeto.</h2></div><p>Uma seleção de estudos visuais e conceitos criativos. Os exemplos abaixo são projetos-conceito, não trabalhos de clientes.</p></div>
+   <div class="grid">
+    <article class="project"><div class="projectart"><span>É</span></div><div class="projectmeta"><strong>Élan Studio</strong><small>Identidade visual</small></div></article>
+    <article class="project"><div class="projectart"><span>flor de sal</span></div><div class="projectmeta"><strong>Flor de Sal</strong><small>Marca-conceito</small></div></article>
+    <article class="project"><div class="projectart"><span>MOON</span></div><div class="projectmeta"><strong>Moon Journal</strong><small>Design editorial</small></div></article>
+    <article class="project"><div class="projectart"><span>pequenos<br>detalhes</span></div><div class="projectmeta"><strong>Pequenos detalhes</strong><small>Ilustração</small></div></article>
+    <article class="project"><div class="projectart"><span>social / kit</span></div><div class="projectmeta"><strong>Social Kit</strong><small>Conteúdo digital</small></div></article>
+    <article class="project"><div class="projectart"><span>FRAME</span></div><div class="projectmeta"><strong>Frame Stories</strong><small>Direção visual</small></div></article>
+   </div>
+   <p class="disclaimer">Nota: substitua gradualmente estes estudos visuais pelas suas próprias artes e identifique claramente cada projeto-conceito.</p>
+  </div>
+ </section>
+ <section id="servicos">
+  <div class="wrap">
+   <div class="sectionhead"><div><div class="eyebrow">03 / Especialidades</div><h2>O que podemos<br>imaginar juntos.</h2></div><p>Áreas criativas que fazem parte do universo da My Corner.</p></div>
+   <div class="services">
+    <div class="service"><span class="num">01</span><h3>Identidade visual</h3><p>Logotipos, paletas, tipografia e universos de marca.</p></div>
+    <div class="service"><span class="num">02</span><h3>Design gráfico</h3><p>Composições, peças digitais e materiais visuais.</p></div>
+    <div class="service"><span class="num">03</span><h3>Ilustração</h3><p>Desenhos, personagens e pequenas narrativas visuais.</p></div>
+    <div class="service"><span class="num">04</span><h3>Vídeo & edição</h3><p>Ideias em movimento, ritmo e linguagem visual.</p></div>
+   </div>
+  </div>
+ </section>
+ <section>
+  <div class="wrap">
+   <div class="sectionhead"><div><div class="eyebrow">04 / Processo criativo</div><h2>Da primeira ideia<br>ao último detalhe.</h2></div></div>
+   <div class="process">
+    <div class="step"><b>01</b><h3>Explorar</h3><p>Pesquisar referências, descobrir possibilidades e definir a direção visual.</p></div>
+    <div class="step"><b>02</b><h3>Experimentar</h3><p>Testar cores, formas e composições até encontrar uma linguagem própria.</p></div>
+    <div class="step"><b>03</b><h3>Dar forma</h3><p>Refinar os detalhes e apresentar uma criação clara, coerente e expressiva.</p></div>
+   </div>
+  </div>
+ </section>
+ <div class="contact" id="contato">
+  <div class="eyebrow">05 / Um espaço para novas ideias</div>
+  <h2>O próximo projeto começa com uma ideia.</h2>
+  <div class="silverline"></div>
+  <p>Obrigada por visitar a My Corner Creative Studio. Volte sempre para descobrir novas criações.</p>
+  <div class="actions" style="justify-content:center"><a class="btn primary" href="#inicio">Voltar ao início ↑</a></div>
+ </div>
+</main>
+<footer class="wrap"><span>© 2026 MY CORNER CREATIVE STUDIO</span><span>Lavanda, imaginação e liberdade.</span></footer>
+</body>
+</html>
